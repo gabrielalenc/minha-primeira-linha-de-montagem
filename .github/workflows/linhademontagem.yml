@@ -1,38 +1,35 @@
 # Nome da nossa Fábrica automatizada
 name: Minha primeira linha de montagem
 
+# Definição de concorrência
 concurrency:
+  group: linha-de-montagem
+  cancel-in-progress: true
 
-# Definição quando a Fábrica deve começar a funcionar
+# Quando a fábrica deve funcionar
 on:
-  # Sempre que alguém enviar peças novas (push) para o repositório
   push:
-    # A fábrica só funciona se o envio acontecer na linha principal de produção (branch main)
-    branches: [main]
+    branches:
+      - main
 
-# Área onde ficam as estações de trabalho na Fábrica
+# Área das estações de trabalho
 jobs:
-  # Nome da estação principal da linha de montagem
   build-e-teste:
 
-    # Define qual máquina/robô será usado na fábrica
-    # Aqui estamos usando um computador Linux Ubuntu criado pelo GitHub
+    # Máquina utilizada
     runs-on: ubuntu-latest
 
-    # Lista de tarefas que os robôs executarão
+    # Lista de tarefas
     steps:
 
-      # Primeira tarefa
-      # O robô pega o chassi do carro, ou seja, baixa o código-fonte do projeto
+      # 1. Baixar o código do repositório
       - name: 1. Pegar o chassi do carro (código-fonte)
+        uses: actions/checkout@v4
 
-      # Segunda tarefa
-      # A estação de montagem tenta montar o carro/projeto
+      # 2. Simular processo de build
       - name: 2. Estação de Build (Montagem)
+        run: echo "Montando o projeto..."
 
-      # Terceira tarefa
-      # O setor de qualidade verifica se tudo funciona corretamente
+      # 3. Simular testes automáticos
       - name: 3. Estação de teste (Controle de Qualidade)
-
-        # Apenas simula testes automáticos exibindo uma mensagem na tela
         run: echo "Rodando os testes automatizados... Verificando se a porta abre e fecha!"
